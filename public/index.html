@@ -1,17 +1,150 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff3f7"><meta name="description" content="Send a little love with Songmail — letters made to be opened.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f7">
+  <meta name="description" content="Send a little love with Songmail — letters made to be opened.">
   <title>Songmail — words worth opening</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/style.css">
+
+  <style>
+    .announcement {
+      max-width: 1050px;
+      margin: 18px auto;
+      padding: 16px 20px;
+      border: 1px solid #f5c5d8;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff0f6, #ffe2ed);
+      color: #85435f;
+      display: none;
+      position: relative;
+      box-shadow: 0 5px 20px rgba(180, 90, 130, .08);
+    }
+
+    .announcement-content {
+      padding-right: 28px;
+    }
+
+    .announcement-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #b45c83;
+      margin-bottom: 5px;
+    }
+
+    .announcement h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      margin: 0 0 6px;
+    }
+
+    .announcement p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .announcement-date {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      opacity: .7;
+    }
+
+    .announcement-close {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      border: none;
+      background: white;
+      color: #85435f;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    @media(max-width: 600px) {
+      .announcement {
+        margin: 14px 12px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar"><a class="brand" href="/" aria-label="Songmail home"><span class="brand-mark">♡</span><span>songmail</span></a><nav><a href="/#explore">Explore</a><a href="/#create">Create a letter</a></nav><a class="nav-cta" href="/#create">Send a little love <span>↗</span></a></header>
-  <main id="app"><div class="loading">Opening something lovely…</div></main>
-  <footer class="footer"><a class="brand" href="/"><span class="brand-mark">♡</span><span>songmail</span></a><p>A little place for words, music and feelings.</p><span>Made with love ♡</span></footer>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Songmail home">
+      <span class="brand-mark">♡</span>
+      <span>songmail</span>
+    </a>
+    <nav>
+      <a href="/#explore">Explore</a>
+      <a href="/#create">Create a letter</a>
+    </nav>
+    <a class="nav-cta" href="/#create">Send a little love <span>↗</span></a>
+  </header>
+
+  <!-- OWNER ANNOUNCEMENT -->
+  <section class="announcement" id="announcement">
+    <button class="announcement-close" id="announcementClose" aria-label="Dismiss announcement">×</button>
+    <div class="announcement-content">
+      <div class="announcement-label">💌 A little note from SongMailLetter</div>
+      <h2 id="announcementTitle"></h2>
+      <p id="announcementMessage"></p>
+      <span class="announcement-date" id="announcementDate"></span>
+    </div>
+  </section>
+
+  <main id="app">
+    <div class="loading">Opening something lovely…</div>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="/">
+      <span class="brand-mark">♡</span>
+      <span>songmail</span>
+    </a>
+    <p>A little place for words, music and feelings.</p>
+    <span>Made with love ♡</span>
+  </footer>
+
+  <script>
+    // Change these details whenever you want to publish an announcement.
+    const announcement = {
+      active: true,
+      title: "Something exciting is coming! 💗",
+      message: "We've got some lovely new features coming to SongMailLetter!",
+      date: "2 December 2026"
+    };
+
+    const banner = document.getElementById("announcement");
+    const closeButton = document.getElementById("announcementClose");
+
+    if (announcement.active) {
+      document.getElementById("announcementTitle").textContent = announcement.title;
+      document.getElementById("announcementMessage").textContent = announcement.message;
+      document.getElementById("announcementDate").textContent = announcement.date;
+      banner.style.display = "block";
+    }
+
+    closeButton.addEventListener("click", () => {
+      banner.style.display = "none";
+    });
+  </script>
+
   <script src="/app.js"></script>
-</body></html>
+</body>
+</html>
