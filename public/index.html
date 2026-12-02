@@ -12,75 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/style.css">
-
-<style>
-#sml-announcement {
-  display: block;
-  margin: 20px auto;
-  width: calc(100% - 32px);
-  max-width: 1050px;
-  padding: 22px;
-  box-sizing: border-box;
-  background: #ffe5ef;
-  border: 2px solid #f4b6ce;
-  border-radius: 20px;
-  color: #783650;
-  box-shadow: 0 8px 25px rgba(180,80,120,.12);
-  position: relative;
-  animation: sml-appear .6s ease;
-}
-
-#sml-announcement h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  margin: 8px 30px 8px 0;
-  color: #963e64;
-}
-
-#sml-announcement p {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
-  line-height: 1.7;
-  margin: 0;
-}
-
-#sml-announcement .sml-label {
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #b34e78;
-}
-
-#sml-announcement .sml-date {
-  display: block;
-  margin-top: 12px;
-  font-size: 11px;
-  color: #a76b83;
-}
-
-#sml-announcement button {
-  position: absolute;
-  right: 14px;
-  top: 14px;
-  border: none;
-  background: white;
-  color: #963e64;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-@keyframes sml-appear {
-  from { opacity: 0; transform: translateY(-12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-</style>
 </head>
 
-<body>
+<body data-site-theme="pink">
 
 <div class="ambient ambient-one"></div>
 <div class="ambient ambient-two"></div>
@@ -90,19 +24,28 @@
     <span class="brand-mark">♡</span>
     <span>songmail</span>
   </a>
+
   <nav>
     <a href="/#explore">Explore</a>
     <a href="/#create">Create a letter</a>
   </nav>
-  <a class="nav-cta" href="/#create">Send a little love <span>↗</span></a>
+
+  <div class="topbar-actions">
+    <label class="theme-picker" for="site-theme">
+      <span aria-hidden="true">🎨</span>
+      <select id="site-theme" aria-label="Choose website colour theme">
+        <option value="pink">Pink</option>
+        <option value="blue">Baby Blue</option>
+      </select>
+    </label>
+    <a class="nav-cta" href="/#create">Send a little love <span>↗</span></a>
+  </div>
 </header>
 
-<!-- SONGMAIL ANNOUNCEMENT -->
 <section id="sml-announcement">
-  <button onclick="document.getElementById('sml-announcement').remove()" aria-label="Close">×</button>
   <div class="sml-label">💌 A MESSAGE FROM SONGMAILLETTER</div>
-  <h2>Something exciting is coming! 💗</h2>
-  <p>We've got some lovely new features coming to SongMailLetter! Thank you for being part of our little community. Stay tuned!</p>
+  <h2>Thank You For Visiting! 💗</h2>
+  <p>More updates coming to this site! :)</p>
   <span class="sml-date">2 December 2026</span>
 </section>
 
