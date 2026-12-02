@@ -1,1 +1,14 @@
+name = "songmail"
+main = "src/index.js"
+compatibility_date = "2026-12-02"
 
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_WITH_YOUR_D1_DATABASE_NAME"
+database_id = "46ac3c67-eb13-49d9-be23-38f09979b283"
